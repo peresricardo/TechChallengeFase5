@@ -5,7 +5,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "${appviacep.receive.name}", url = "${appviacep.receive.url}")
+@FeignClient(name = "viacep", url = "https://viacep.com.br/ws/")
 public interface ViacepClient {
 
     @GetMapping("{cep}/json")

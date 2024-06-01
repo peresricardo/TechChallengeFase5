@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: srvConfigServer
+  cloud:
+    config:
+      server:
+        git:
+          default-label: main
+          uri: ${GITHUB_URI}
+          username: ${GITHUB_USER}
+          password: ${GITHUB_PASS}
+# Others
+server:
+  port: 8888
