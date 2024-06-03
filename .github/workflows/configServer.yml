@@ -15,8 +15,8 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v4.2.1
         with:
-          distribution: 'amazoncorretto'
-          java-verion: '21-alpine-jdk'
+          distribution: 'temurin'
+          java-verion: '21'
       - name: Config Server
         run: cd srvConfigServer
       - name: Build Config Server
