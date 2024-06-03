@@ -3,4 +3,4 @@ spring:
     name: srvAutenticacao
   cloud:
     config:
-    uri: http://localhost:8888
+    uri: https://app-5config-server.onrender.com
