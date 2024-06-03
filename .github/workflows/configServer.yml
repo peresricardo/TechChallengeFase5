@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-java@v3
         with:
           distribution: 'temurin'
-          java-verion: '21'
+          java-verion: '17'
           
       - name: Config Server
         run: cd srvConfigServer
