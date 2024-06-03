@@ -11,11 +11,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: 'corretto'
           java-version: '21'
           
       - name: Config Server
-        run: cd srvConfigServer
+        run: cd /srvConfigServer
       - name: Build Config Server
         run: mvn clean install -DskipTests
       - name: Log in to Docker Hub
