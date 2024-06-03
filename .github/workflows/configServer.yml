@@ -14,8 +14,8 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v3
         with:
-          distribution: temurin
-          java-verion: 17
+          java-verion: '21'
+          distribution: 'amazoncorretto'
           java-package: jdk
           
       - name: Config Server
