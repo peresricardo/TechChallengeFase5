@@ -3,6 +3,8 @@ name: Config Server
 on:
   push:
     branches: [main]
+    paths:
+    - 'srvConfigServer/**'
 
 jobs:
   build:
@@ -13,10 +15,9 @@ jobs:
         with:
           distribution: 'corretto'
           java-version: '21'
-          cache: maven
-          
-      - name: Config Server
-        uses: ./srvConfigServer
+           
+#      - name: Config Server
+#        uses: ./srvConfigServer
 
       - name: Build Config Server
         run: ./mvnw clean package
