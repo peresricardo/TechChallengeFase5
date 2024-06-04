@@ -15,8 +15,10 @@ jobs:
           java-version: '21'
           
       - name: Config Server
-        run: |- 
-          cd /srvConfigServer
+        with:
+         context: ./srvConfigServer
+#        run: |- 
+#          cd /srvConfigServer
       - name: Build Config Server
         run: mvn clean install -DskipTests
       - name: Log in to Docker Hub
