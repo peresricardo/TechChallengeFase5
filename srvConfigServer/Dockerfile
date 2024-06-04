@@ -1,17 +1,14 @@
-FROM ubuntu:latest AS Build
-
-RUN apt-get update
-RUN apt-get install openjdk-21-jdk -y
-
-COPY . .
-
-RUN apt-get install maven -y
-
-RUN mvn clean install -DskipTests
+FROM amazoncorretto:21-alpine-jdk as builder
+WORKDIR application
+ARG JAR_FILE=target/*.jar
+COPY ${JAR_FILE} application.jar
+RUN java -jar application.jar extract
 
 FROM amazoncorretto:21-alpine-jdk
 
-COPY target/*.jar app.jar
+WORKDIR application
+
+COPY --from=builder application/application/ ./
 
 EXPOSE 8888
 
