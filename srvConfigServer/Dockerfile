@@ -14,7 +14,6 @@ RUN mvn clean install
 
 FROM amazoncorretto:21-alpine-jdk
 
-RUN apt-get update && apt-get install -y adduser
 RUN addgroup -S spring && adduser -S spring -G spring
 
 USER spring:spring
