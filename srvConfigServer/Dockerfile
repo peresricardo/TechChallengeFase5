@@ -16,4 +16,4 @@ WORKDIR app
 
 COPY --from=build /target/srvConfigServer-0.0.1-SNAPSHOT.jar /app/app.jar
 
-ENTRYPOINT ["java","-jar","/app/app.jar"]
+ENTRYPOINT exec java -jar app.jar
