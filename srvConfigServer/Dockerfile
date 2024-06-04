@@ -1,4 +1,4 @@
-FROM amazoncorretto:21-alpine-jdk
+FROM maven:3.8.3-openjdk-21
 
 ENV PROJECT_HOME /usr/src/configserverapp
 ENV JAR_NAME configserverapp.jar
