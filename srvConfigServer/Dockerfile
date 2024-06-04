@@ -13,7 +13,7 @@ FROM amazoncorretto:21-alpine-jdk
 
 WORKDIR /app
 
-COPY --from=builder /app/target/*.jar /opt/app/*.jar
+COPY --from=builder /app/target/*.jar /app/*.jar
 
 EXPOSE 8888
 
