@@ -13,12 +13,13 @@ jobs:
         with:
           distribution: 'corretto'
           java-version: '21'
+          cache: maven
           
       - name: Config Server
         uses: ./srvConfigServer
 
       - name: Build Config Server
-        run: mvn clean install -DskipTests
+        run: mvn -B package --file pom.xml
 
 #      - name: Log in to Docker Hub
 #        uses: docker/login-action@v3.2.0
