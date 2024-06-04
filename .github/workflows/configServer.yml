@@ -1,8 +1,11 @@
-name: Publish Docker Image Config Server
+name: Config Server
 
 on:
   push:
     branches: [main]
+    paths:
+      - "srvConfigServer"
+      - ".github/workflows/configServer.yml"
 
 jobs:
   build:
@@ -15,7 +18,8 @@ jobs:
           java-version: '21'
           
       - name: Config Server
-        run: cd TechChallengeFase5/srvConfigServer
+        run: |- 
+          cd srvConfigServer
       - name: Build Config Server
         run: mvn clean install -DskipTests
       - name: Log in to Docker Hub
