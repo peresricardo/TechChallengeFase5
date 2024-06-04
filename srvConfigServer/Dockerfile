@@ -12,6 +12,8 @@ FROM amazoncorretto:21-alpine-jdk
 
 EXPOSE 8888
 
-COPY --from=build /target/srvConfigServer-0.0.1-SNAPSHOT.jar ./app.jar
+WORKDIR app
 
-ENTRYPOINT ["java","-jar","app.jar"]
+COPY --from=build /target/srvConfigServer-0.0.1-SNAPSHOT.jar /app/app.jar
+
+ENTRYPOINT ["java","-jar","/app/app.jar"]
