@@ -1,20 +1,19 @@
-FROM maven:3.8.3-openjdk-21
+FROM ubuntu:latest AS Build
 
-ENV PROJECT_HOME /usr/src/configserverapp
-ENV JAR_NAME configserverapp.jar
-
-RUN mkdir -p $PROJECT_HOME
-
-WORKDIR $PROJECT_HOME
+RUN apt-get update
+RUN apt-get install openjdk-21-jdk -y
 
 COPY . .
 
-RUN mvn clean install -DskipTests
+RUN apt-get install maven -y
+RUN mvn clean install
+
+FROM amazoncorretto:21-alpine-jdk
+
+WORKDIR /app
+
+COPY ./target/srvConfigServer-0.0.1-SNAPSHOT.jar /app/app.jar
 
 EXPOSE 8888
 
-RUN mv $PROJECT_HOME/target/$JAR_NAME $PROJECT_HOME/
-
-# COPY --from=build /target/srvConfigServer-0.0.1-SNAPSHOT.jar app.jar
-
-ENTRYPOINT ["java","-jar","configserverapp.jar"]
+ENTRYPOINT ["java","-jar","app.jar"]
