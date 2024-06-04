@@ -15,11 +15,11 @@ COPY . .
 RUN apt-get install maven -y
 RUN mvn clean install -DskipTests
 
-RUN mv $PROJECT_HOME/target/$JAR_NAME $PROJECT_HOME/
-
 FROM amazoncorretto:21-alpine-jdk
 
 EXPOSE 8888
+
+RUN mv $PROJECT_HOME/target/$JAR_NAME $PROJECT_HOME/
 
 # COPY --from=build /target/srvConfigServer-0.0.1-SNAPSHOT.jar app.jar
 
