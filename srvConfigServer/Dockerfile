@@ -1,7 +1,4 @@
-FROM ubuntu:latest AS Build
-
-RUN apt-get update
-RUN apt-get install openjdk-21-jdk -y
+FROM amazoncorretto:21-alpine-jdk
 
 ENV PROJECT_HOME /usr/src/configserverapp
 ENV JAR_NAME configserverapp.jar
@@ -14,8 +11,6 @@ COPY . .
 
 RUN apt-get install maven -y
 RUN mvn clean install -DskipTests
-
-FROM amazoncorretto:21-alpine-jdk
 
 EXPOSE 8888
 
