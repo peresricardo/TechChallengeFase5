@@ -15,6 +15,7 @@ jobs:
         with:
           distribution: 'corretto'
           java-version: '21'
+
            
 #      - name: Config Server
 #        uses: ./srvConfigServer
