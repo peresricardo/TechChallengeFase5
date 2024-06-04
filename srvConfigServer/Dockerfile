@@ -1,15 +1,25 @@
-FROM amazoncorretto:21-alpine-jdk as builder
-WORKDIR application
-ARG JAR_FILE=target/*.jar
-COPY ${JAR_FILE} application.jar
+FROM ubuntu:latest AS Build
+
+RUN apt-get update
+RUN apt-get install openjdk-21-jdk -y
+RUN apt-get update && apt-get install -y adduser
+
+COPY . .
+
+RUN apt-get install maven -y
+
+RUN mvn clean install
 
 FROM amazoncorretto:21-alpine-jdk
 
-WORKDIR application
+RUN addgroup -S spring && adduser -S spring -G spring
 
-COPY --from=builder application/*.jar application.jar
+USER spring:spring
 
-EXPOSE 8888
+WORKDIR /app
 
-ENTRYPOINT ["java","-jar","application.jar"]
+ARG JAR_FILE=target/*.jar
 
+COPY ${JAR_FILE} app.jar
+
+ENTRYPOINT ["java","-jar","/app.jar"]
