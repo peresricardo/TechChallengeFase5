@@ -15,7 +15,7 @@ jobs:
           java-version: '21'
           
       - name: Config Server
-        uses: ../srvConfigServer
+        uses: ./srvConfigServer
 
       - name: Build Config Server
         run: mvn clean install -DskipTests
