@@ -18,9 +18,11 @@ jobs:
         uses: ./
         with:
           working-directory: srvConfigServer
+          run: mvn clean install -DskipTests
 
-      - name: Build Config Server
-        run: mvn clean install -DskipTests
+#      - name: Build Config Server
+#        run: mvn clean install -DskipTests
+
       - name: Log in to Docker Hub
         uses: docker/login-action@v3.2.0
         with:
