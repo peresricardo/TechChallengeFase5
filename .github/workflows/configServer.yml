@@ -16,7 +16,7 @@ jobs:
           
       - name: Config Server
         run: |- 
-          ./srvConfigServer
+          ./srvConfigServer/
       - name: Build Config Server
         run: mvn clean install -DskipTests
       - name: Log in to Docker Hub
