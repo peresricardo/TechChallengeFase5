@@ -21,3 +21,4 @@ COPY --from=builder /app/target/*.jar /opt/app/*.jar
 EXPOSE 8888
 
 ENTRYPOINT ["java","-jar","/app/app.jar"]
+
