@@ -2,26 +2,16 @@ FROM ubuntu:latest AS Build
 
 RUN apt-get update
 RUN apt-get install openjdk-21-jdk -y
-RUN apt-get update && apt-get install -y adduser
-
-WORKDIR /app
 
 COPY . .
 
 RUN apt-get install maven -y
-
 RUN mvn clean install
 
 FROM amazoncorretto:21-alpine-jdk
 
-RUN addgroup -S spring && adduser -S spring -G spring
+EXPOSE 8888
 
-USER spring:spring
+COPY --from=build /target/srvConfigServer-0.0.1-SNAPSHOT.jar app.jar
 
-WORKDIR /app
-
-ARG JAR_FILE=target/*.jar
-
-COPY ${JAR_FILE} app.jar
-
-ENTRYPOINT ["java","-jar","/app.jar"]
+ENTRYPOINT ["java","-jar","app.jar"]
