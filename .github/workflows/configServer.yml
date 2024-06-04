@@ -3,9 +3,6 @@ name: Config Server
 on:
   push:
     branches: [main]
-    paths:
-      - "/srvConfigServer"
-      - ".github/workflows/configServer.yml"
 
 jobs:
   build:
@@ -19,7 +16,7 @@ jobs:
           
       - name: Config Server
         run: |- 
-          cd srvConfigServer
+          cd ../srvConfigServer
       - name: Build Config Server
         run: mvn clean install -DskipTests
       - name: Log in to Docker Hub
