@@ -1,8 +1,13 @@
-FROM amazoncorretto:21-alpine-jdk as builder
+FROM ubuntu:latest AS Build
 
-WORKDIR /app
+RUN apt-get update
+RUN apt-get install openjdk-21-jdk -y
 
-RUN ./mvnw clean install
+COPY . .
+
+RUN apt-get install maven -y
+
+RUN mvn clean install -DskipTests
 
 FROM amazoncorretto:21-alpine-jdk
 
